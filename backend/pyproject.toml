@@ -1,0 +1,12 @@
+[project]
+name = "console-todo"
+version = "0.1.0"
+description = "Simple command-line todo application"
+requires-python = ">=3.13"
+
+[project.scripts]
+start = "python src/cli/main.py"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
