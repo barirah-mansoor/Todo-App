@@ -81,6 +81,7 @@ export default function Home() {
     api.setToken(null);
 
     // Show auth screen
+    setShowAuth(true);
 
     // Demo authentication - in production, use Better Auth
     if (authMode === "signup" && !authForm.name.trim()) {
@@ -104,8 +105,8 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="text-gray-500">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
       </div>
     );
   }
@@ -114,96 +115,129 @@ export default function Home() {
     return (
       <>
         <Head>
-          <title>Todo App - Sign In</title>
+          <title>FlowTask - Productivity App</title>
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
         </Head>
-        <div className="min-h-screen flex items-center justify-center bg-gray-100">
-          <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-            <h1 className="text-2xl font-bold text-center mb-6">Todo App</h1>
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-4">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-48 -left-48 w-96 h-96 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full opacity-10 blur-3xl"></div>
+            <div className="absolute -bottom-48 -right-48 w-96 h-96 bg-gradient-to-br from-indigo-400 to-pink-500 rounded-full opacity-10 blur-3xl"></div>
+          </div>
 
-            {showAuth ? (
-              <div>
-                <h2 className="text-xl font-semibold mb-4 text-center">
-                  {authMode === "signup" ? "Create Account" : "Sign In"}
-                </h2>
-
-                {authError && (
-                  <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-                    {authError}
+          <div className="relative bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-white/20">
+            <div className="p-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+              <div className="bg-white p-8 rounded-xl">
+                <div className="text-center mb-8">
+                  <div className="mx-auto bg-gradient-to-r from-blue-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
                   </div>
-                )}
+                  <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">FlowTask</h1>
+                  <p className="text-gray-500 mt-2">Organize your life, boost your productivity</p>
+                </div>
 
-                <form onSubmit={handleAuth}>
-                  {authMode === "signup" && (
-                    <div className="mb-4">
-                      <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                        Name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        value={authForm.name}
-                        onChange={(e) => setAuthForm({...authForm, name: e.target.value})}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Enter your name"
-                      />
+                {showAuth ? (
+                  <div>
+                    <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
+                      {authMode === "signup" ? "Create Account" : "Welcome Back"}
+                    </h2>
+
+                    {authError && (
+                      <div className="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg mb-6 flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 mt-0.5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                        </svg>
+                        <span>{authError}</span>
+                      </div>
+                    )}
+
+                    <form onSubmit={handleAuth} className="space-y-5">
+                      {authMode === "signup" && (
+                        <div>
+                          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                            Full Name
+                          </label>
+                          <div className="relative">
+                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                              </svg>
+                            </div>
+                            <input
+                              type="text"
+                              id="name"
+                              value={authForm.name}
+                              onChange={(e) => setAuthForm({...authForm, name: e.target.value})}
+                              className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                              placeholder="Enter your full name"
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      <div>
+                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                          Email Address
+                        </label>
+                        <div className="relative">
+                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                          </div>
+                          <input
+                            type="email"
+                            id="email"
+                            value={authForm.email}
+                            onChange={(e) => setAuthForm({...authForm, email: e.target.value})}
+                            className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            placeholder="you@example.com"
+                          />
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-4 rounded-lg hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
+                      >
+                        {authMode === "signup" ? "Create Account" : "Sign In"}
+                      </button>
+                    </form>
+
+                    <div className="mt-6 text-center">
+                      <button
+                        onClick={() => setAuthMode(authMode === "signup" ? "signin" : "signup")}
+                        className="text-blue-600 hover:text-blue-800 font-medium transition-colors"
+                      >
+                        {authMode === "signup"
+                          ? "Already have an account? Sign In"
+                          : "Don't have an account? Sign Up"}
+                      </button>
                     </div>
-                  )}
-
-                  <div className="mb-4">
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      value={authForm.email}
-                      onChange={(e) => setAuthForm({...authForm, email: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      placeholder="Enter your email"
-                    />
                   </div>
+                ) : (
+                  <>
+                    <p className="text-gray-600 text-center mb-8">Sign in to manage your tasks and boost your productivity</p>
 
-                  <div className="mb-6">
-                    <button
-                      type="submit"
-                      className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      {authMode === "signup" ? "Sign Up" : "Sign In"}
-                    </button>
-                  </div>
-                </form>
-
-                <div className="text-center">
-                  <button
-                    onClick={() => setAuthMode(authMode === "signup" ? "signin" : "signup")}
-                    className="text-blue-600 hover:text-blue-800 text-sm"
-                  >
-                    {authMode === "signup"
-                      ? "Already have an account? Sign In"
-                      : "Don't have an account? Sign Up"}
-                  </button>
-                </div>
+                    <div className="space-y-4">
+                      <button
+                        onClick={() => { setAuthMode("signin"); setShowAuth(true); }}
+                        className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-4 rounded-lg hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-md hover:shadow-lg transition-all duration-300"
+                      >
+                        Sign In
+                      </button>
+                      <button
+                        onClick={() => { setAuthMode("signup"); setShowAuth(true); }}
+                        className="w-full bg-gradient-to-r from-gray-100 to-gray-200 text-gray-800 py-3 px-4 rounded-lg hover:from-gray-200 hover:to-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 shadow-md hover:shadow-lg transition-all duration-300"
+                      >
+                        Create Account
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
-            ) : (
-              <>
-                <p className="text-gray-600 text-center mb-6">Sign in to manage your tasks</p>
-
-                <div className="flex gap-2 mb-6">
-                  <button
-                    onClick={() => { setAuthMode("signin"); setShowAuth(true); }}
-                    className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700"
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    onClick={() => { setAuthMode("signup"); setShowAuth(true); }}
-                    className="flex-1 bg-gray-200 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-300"
-                  >
-                    Sign Up
-                  </button>
-                </div>
-              </>
-            )}
+            </div>
           </div>
         </div>
       </>
@@ -213,34 +247,99 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Todo App - {user.name}</title>
+        <title>FlowTask - {user.name}'s Dashboard</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       </Head>
-      <div className="min-h-screen bg-gray-100">
-        <header className="bg-white shadow">
-          <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-            <h1 className="text-xl font-bold text-gray-900">Todo App</h1>
-            <div className="flex items-center gap-4">
-              <span className="text-gray-600">Welcome, {user.name}</span>
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <header className="bg-white/80 backdrop-blur-lg border-b border-white/20 sticky top-0 z-10 shadow-sm">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <div className="bg-gradient-to-r from-blue-500 to-purple-600 w-10 h-10 rounded-xl flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+              </div>
+              <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">FlowTask</h1>
+            </div>
+
+            <div className="flex items-center space-x-4">
+              <div className="hidden md:flex items-center space-x-2 bg-gray-100 rounded-full py-1 px-3">
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span className="text-sm text-gray-600">Online</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-medium">
+                  {user.name.charAt(0).toUpperCase()}
+                </div>
+                <span className="text-gray-700 font-medium">{user.name}</span>
+              </div>
               <button
                 onClick={handleLogout}
-                className="text-sm text-red-600 hover:text-red-800"
+                className="text-gray-500 hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-red-50"
+                title="Sign Out"
               >
-                Sign Out
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
               </button>
             </div>
           </div>
         </header>
 
-        <main className="max-w-4xl mx-auto px-4 py-8">
-          <div className="grid gap-8 md:grid-cols-2">
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Welcome back, {user.name}!</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Ready to tackle your tasks and boost your productivity today?
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <TaskList userId={user.id} />
+            </div>
+
             <div>
               <TaskForm userId={user.id} onTaskCreated={() => {}} />
-            </div>
-            <div>
-              <TaskList userId={user.id} />
+
+              {/* Stats Card */}
+              <div className="mt-8 bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg p-6 border border-white/20">
+                <h3 className="text-lg font-semibold text-gray-800 mb-4">Productivity Overview</h3>
+
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+                    <span className="text-gray-600">Total Tasks</span>
+                    <span className="font-semibold text-blue-600">0</span>
+                  </div>
+
+                  <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+                    <span className="text-gray-600">Completed</span>
+                    <span className="font-semibold text-green-600">0</span>
+                  </div>
+
+                  <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+                    <span className="text-gray-600">Pending</span>
+                    <span className="font-semibold text-yellow-600">0</span>
+                  </div>
+
+                  <div className="pt-3">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-gray-600">Progress</span>
+                      <span className="font-semibold text-purple-600">0%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full" style={{ width: '0%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </main>
+
+        <footer className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-12 text-center text-gray-500 text-sm">
+          <p>© {new Date().getFullYear()} FlowTask. Designed to boost your productivity.</p>
+        </footer>
       </div>
     </>
   );
