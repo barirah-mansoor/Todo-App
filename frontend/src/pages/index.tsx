@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Head from "next/head";
 import TaskForm from "../components/TaskForm";
 import TaskList from "../components/TaskList";
+import ChatInterface from "../components/ChatInterface";
 import { api } from "../services/api";
 import { User } from "../types/task";
 
@@ -168,7 +169,7 @@ export default function Home() {
                               type="text"
                               id="name"
                               value={authForm.name}
-                              onChange={(e) => setAuthForm({...authForm, name: e.target.value})}
+                              onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
                               className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                               placeholder="Enter your full name"
                             />
@@ -190,7 +191,7 @@ export default function Home() {
                             type="email"
                             id="email"
                             value={authForm.email}
-                            onChange={(e) => setAuthForm({...authForm, email: e.target.value})}
+                            onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
                             className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                             placeholder="you@example.com"
                           />
@@ -248,34 +249,45 @@ export default function Home() {
     <>
       <Head>
         <title>FlowTask - {user.name}'s Dashboard</title>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       </Head>
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50" style={{ fontFamily: 'Inter, sans-serif' }}>
-        <header className="bg-white/80 backdrop-blur-lg border-b border-white/20 sticky top-0 z-10 shadow-sm">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="bg-gradient-to-r from-blue-500 to-purple-600 w-10 h-10 rounded-xl flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                </svg>
+      {/* Cinematic Full Screen Layout */}
+      <div className="h-screen flex flex-col cinematic-bg overflow-hidden text-gray-100" style={{ fontFamily: 'Outfit, sans-serif' }}>
+
+        {/* Glass Header */}
+        <header className="glass-panel shrink-0 z-50 border-b border-white/10">
+          <div className="w-full px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div className="flex items-center space-x-3 group cursor-pointer">
+              <div className="relative w-10 h-10 flex items-center justify-center">
+                <div className="absolute inset-0 bg-blue-500 rounded-xl blur opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-black w-10 h-10 rounded-xl flex items-center justify-center border border-white/10">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                </div>
               </div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">FlowTask</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-white group-hover:text-gradient-blue transition-all">FlowTask</h1>
             </div>
 
-            <div className="flex items-center space-x-4">
-              <div className="hidden md:flex items-center space-x-2 bg-gray-100 rounded-full py-1 px-3">
-                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-sm text-gray-600">Online</span>
+            <div className="flex items-center space-x-6">
+              <div className="hidden md:flex items-center space-x-2 bg-white/5 rounded-full py-1.5 px-4 type-border hover:bg-white/10 transition-colors cursor-default">
+                <div className="w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse"></div>
+                <span className="text-xs font-medium text-emerald-100">System Online</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-medium">
-                  {user.name.charAt(0).toUpperCase()}
+
+              <div className="flex items-center space-x-3 group">
+                <div className="relative">
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-full blur opacity-30 group-hover:opacity-60 transition-opacity"></div>
+                  <div className="relative w-9 h-9 rounded-full bg-gray-900 flex items-center justify-center text-white font-semibold border border-white/10">
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
                 </div>
-                <span className="text-gray-700 font-medium">{user.name}</span>
+                <span className="text-sm font-medium text-gray-200 hidden sm:block group-hover:text-white transition-colors">{user.name}</span>
               </div>
+
               <button
                 onClick={handleLogout}
-                className="text-gray-500 hover:text-red-500 transition-colors p-2 rounded-lg hover:bg-red-50"
+                className="text-gray-400 hover:text-red-400 transition-colors p-2 hover:bg-red-500/10 rounded-lg"
                 title="Sign Out"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -286,60 +298,45 @@ export default function Home() {
           </div>
         </header>
 
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Welcome back, {user.name}!</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Ready to tackle your tasks and boost your productivity today?
-            </p>
+        {/* Main Split Layout */}
+        <main className="flex-1 flex overflow-hidden relative">
+          {/* Background Ambient Glow */}
+          <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
+            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2">
-              <TaskList userId={user.id} />
-            </div>
+          {/* Left Pane: Tasks */}
+          <div className="flex-1 flex flex-col min-w-0 z-10 relative">
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-8 space-y-8">
 
-            <div>
-              <TaskForm userId={user.id} onTaskCreated={() => {}} />
-
-              {/* Stats Card */}
-              <div className="mt-8 bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg p-6 border border-white/20">
-                <h3 className="text-lg font-semibold text-gray-800 mb-4">Productivity Overview</h3>
-
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-                    <span className="text-gray-600">Total Tasks</span>
-                    <span className="font-semibold text-blue-600">0</span>
-                  </div>
-
-                  <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-                    <span className="text-gray-600">Completed</span>
-                    <span className="font-semibold text-green-600">0</span>
-                  </div>
-
-                  <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-                    <span className="text-gray-600">Pending</span>
-                    <span className="font-semibold text-yellow-600">0</span>
-                  </div>
-
-                  <div className="pt-3">
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="text-gray-600">Progress</span>
-                      <span className="font-semibold text-purple-600">0%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full" style={{ width: '0%' }}></div>
-                    </div>
-                  </div>
+              {/* Cinematic Welcome */}
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 animate-fade-in">
+                <div>
+                  <h2 className="text-4xl font-bold text-white tracking-tight mb-2">My Workspace</h2>
+                  <p className="text-gray-400 text-lg font-light">Focus on what matters most.</p>
                 </div>
+              </div>
+
+              {/* Task Form */}
+              <div className="max-w-3xl animate-slide-up" style={{ animationDelay: '0.1s' }}>
+                <TaskForm userId={user.id} onTaskCreated={() => { }} />
+              </div>
+
+              {/* Task List */}
+              <div className="max-w-5xl animate-slide-up" style={{ animationDelay: '0.2s' }}>
+                <TaskList userId={user.id} />
               </div>
             </div>
           </div>
+
+          {/* Right Pane: AI Chat */}
+          <div className="w-[420px] xl:w-[480px] flex flex-col glass-panel border-l border-white/5 shadow-2xl z-20 shrink-0 backdrop-blur-2xl bg-black/20">
+            <ChatInterface userId={user.id} />
+          </div>
+
         </main>
 
-        <footer className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-12 text-center text-gray-500 text-sm">
-          <p>© {new Date().getFullYear()} FlowTask. Designed to boost your productivity.</p>
-        </footer>
       </div>
     </>
   );

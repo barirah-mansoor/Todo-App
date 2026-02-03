@@ -1,21 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from backend.src.database import engine
-from backend.src.models import User, Task
+from src.database import engine
+from .models.todo_models import User, Task
 import os
-
-from sqlmodel import SQLModel
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Create database tables on startup
-    try:
-        SQLModel.metadata.create_all(bind=engine)
-        print("Database tables created successfully")
-    except Exception as e:
-        print(f"Error creating database tables: {e}")
-        # Don't raise the exception to prevent blocking startup
+    # Don't create tables on startup to prevent blocking
+    # Tables will be created when first needed
     yield
 
 app = FastAPI(
@@ -35,10 +28,11 @@ app.add_middleware(
 )
 
 # Import and include routers
-from backend.src.api.routes import tasks, auth
+from src.api.routes import tasks, auth, chat
 
 app.include_router(tasks.router, prefix="/api", tags=["tasks"])
 app.include_router(auth.router, prefix="/api", tags=["auth"])
+app.include_router(chat.router, prefix="/api", tags=["chat"])
 
 
 @app.get("/health")

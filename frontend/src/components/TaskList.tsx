@@ -33,33 +33,33 @@ export default function TaskList({ userId }: TaskListProps) {
   const filteredTasks = tasks;
 
   return (
-    <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg border border-white/20 overflow-hidden">
-      <div className="bg-gradient-to-r from-indigo-500 to-blue-600 p-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white">Your Tasks</h2>
+    <div className="space-y-6">
+      <div className="flex items-center justify-between mb-2">
+        <h2 className="text-xl font-bold text-white flex items-center gap-2">
+          <span className="w-1.5 h-6 bg-blue-500 rounded-full"></span>
+          Your Tasks
+        </h2>
 
-          <div className="flex space-x-1 bg-white/20 p-1 rounded-lg">
-            {(["all", "pending", "completed"] as TaskFilter[]).map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`px-3 py-1.5 rounded-md text-sm transition-all ${
-                  filter === f
-                    ? "bg-white text-indigo-600 font-medium shadow-sm"
-                    : "text-white/80 hover:text-white"
+        <div className="flex p-1 space-x-1">
+          {(["all", "pending", "completed"] as TaskFilter[]).map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${filter === f
+                ? "bg-blue-500 text-white shadow-sm"
+                : "text-gray-400 hover:text-white hover:bg-white/5"
                 }`}
-              >
-                {f.charAt(0).toUpperCase() + f.slice(1)}
-              </button>
-            ))}
-          </div>
+            >
+              {f.charAt(0).toUpperCase() + f.slice(1)}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="p-6">
+      <div>
         {error && (
-          <div className="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg mb-6 flex items-start">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 mt-0.5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+          <div className="glass-panel border-l-4 border-red-500 text-red-100 p-4 rounded-xl mb-6 flex items-start">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 mt-0.5 flex-shrink-0 text-red-400" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
             </svg>
             <span>{error}</span>
@@ -67,28 +67,28 @@ export default function TaskList({ userId }: TaskListProps) {
         )}
 
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mb-4"></div>
-            <p className="text-gray-500">Loading your tasks...</p>
+          <div className="flex flex-col items-center justify-center py-20">
+            <div className="relative w-16 h-16 mb-4">
+              <div className="absolute inset-0 border-4 border-blue-500/20 rounded-full"></div>
+              <div className="absolute inset-0 border-4 border-t-blue-500 rounded-full animate-spin"></div>
+            </div>
+            <p className="text-gray-400 animate-pulse">Loading workspace...</p>
           </div>
         ) : filteredTasks.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="mx-auto bg-gray-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          <div className="flex flex-col items-center justify-center py-24 text-center">
+            <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mb-4 ring-1 ring-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-gray-400/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-1">No tasks yet</h3>
-            <p className="text-gray-500 mb-4">
+            <h3 className="text-xl font-medium text-white mb-2">No tasks found</h3>
+            <p className="text-gray-400 max-w-sm mx-auto">
               {filter === "all"
-                ? "Get started by adding your first task!"
+                ? "Your workspace is empty. Create a task to get started."
                 : filter === "pending"
-                ? "All caught up! No pending tasks."
-                : "No completed tasks yet."}
+                  ? "Great job! You have no pending tasks."
+                  : "You haven't completed any tasks yet."}
             </p>
-            {filter === "all" && (
-              <p className="text-sm text-gray-400">Your tasks will appear here once you create them</p>
-            )}
           </div>
         ) : (
           <div className="space-y-4">
@@ -105,21 +105,17 @@ export default function TaskList({ userId }: TaskListProps) {
         )}
 
         {!loading && filteredTasks.length > 0 && (
-          <div className="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
-            <p className="text-sm text-gray-500">
-              Showing <span className="font-medium">{filteredTasks.length}</span> of <span className="font-medium">{tasks.length}</span> tasks
+          <div className="mt-8 pt-4 border-t border-white/5 flex justify-between items-center text-sm text-gray-500">
+            <p>
+              Showing <span className="font-medium text-gray-300">{filteredTasks.length}</span> tasks
             </p>
-            <div className="flex items-center">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 mr-2">
-                <svg className="mr-1.5 h-2 w-2 text-green-400" fill="currentColor" viewBox="0 0 8 8">
-                  <circle cx="4" cy="4" r="3" />
-                </svg>
+            <div className="flex items-center gap-4">
+              <span className="flex items-center">
+                <span className="w-2 h-2 bg-emerald-500 rounded-full mr-2 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
                 {tasks.filter(t => t.completed).length} completed
               </span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                <svg className="mr-1.5 h-2 w-2 text-yellow-400" fill="currentColor" viewBox="0 0 8 8">
-                  <circle cx="4" cy="4" r="3" />
-                </svg>
+              <span className="flex items-center">
+                <span className="w-2 h-2 bg-amber-500 rounded-full mr-2"></span>
                 {tasks.filter(t => !t.completed).length} pending
               </span>
             </div>

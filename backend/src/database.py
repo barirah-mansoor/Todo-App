@@ -1,7 +1,7 @@
 from sqlmodel import create_engine, Session
 from sqlalchemy import MetaData
 from typing import Generator
-from backend.src.models import User, Task
+from .models.todo_models import User, Task
 import os
 
 # Get database URL from environment variable
@@ -27,10 +27,5 @@ engine = create_engine(
 )
 
 def get_session() -> Generator[Session, None, None]:
-    try:
-        with Session(engine) as session:
-            yield session
-    except Exception as e:
-        import logging
-        logging.error(f"Database session error: {e}")
-        raise
+    with Session(engine) as session:
+        yield session

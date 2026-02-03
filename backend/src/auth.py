@@ -5,8 +5,12 @@ from jose import JWTError, jwt
 from datetime import datetime, timedelta
 from typing import Optional
 import os
-from backend.src.database import get_session
-from backend.src.models import User
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+from .database import get_session
+from .models.todo_models import User
 
 # Security scheme for API
 security = HTTPBearer()

@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from pydantic import BaseModel, Field
-from backend.src.auth import get_current_user
-from backend.src.database import get_session
-from backend.src.models import Task, User
+from ...auth import get_current_user
+from ...database import get_session
+from ...models.todo_models import Task, User
 
 router = APIRouter()
 

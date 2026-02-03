@@ -6,7 +6,7 @@ from typing import Optional
 import os
 from dotenv import load_dotenv
 from ..database import get_session
-from ..models.user import User
+from ..models.todo_models import User
 
 load_dotenv()
 
@@ -24,7 +24,7 @@ def verify_token(token: str) -> Optional[dict]:
     """
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        user_id: int = payload.get("user_id")
+        user_id: int = payload.get("sub")
         if user_id is None:
             return None
         return payload
@@ -48,7 +48,7 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    user_id = payload.get("user_id")
+    user_id = payload.get("sub")
     user = session.get(User, user_id)
     if user is None:
         raise HTTPException(

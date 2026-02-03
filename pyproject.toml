@@ -1,5 +1,5 @@
 [project]
-name = "revolutionary-todo-app"
+name = "todo-app"
 version = "0.1.0"
 description = "Todo API application with FastAPI"
 requires-python = ">=3.13"

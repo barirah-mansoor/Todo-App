@@ -177,6 +177,38 @@ class ApiClient {
       body: JSON.stringify({ completed }),
     });
   }
+
+  // Chat endpoints
+  async chat(message: string, userId: number): Promise<{ response: string; action_performed?: string; task_result?: any }> {
+    // Need to include auth token for chat endpoint
+    const headers = this.getHeaders();
+
+    try {
+      const response = await fetch(`${API_URL}/api/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...headers,
+        },
+        body: JSON.stringify({
+          messages: [{ role: "user", content: message }],
+          user_id: userId
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ detail: `HTTP error! status: ${response.status}` }));
+        throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      if (error instanceof TypeError && error.message.includes('fetch')) {
+        throw new Error('Network error: Unable to connect to the server. Please check your internet connection and try again.');
+      }
+      throw error;
+    }
+  }
 }
 
 export const api = new ApiClient();
